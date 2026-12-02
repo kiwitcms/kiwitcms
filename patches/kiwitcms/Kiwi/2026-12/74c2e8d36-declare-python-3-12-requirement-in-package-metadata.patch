@@ -1,0 +1,53 @@
+From 74c2e8d36bb2f9dd918ce61abf752f3d1c587b3b Mon Sep 17 00:00:00 2001
+From: openclaw <openclaw@localhost>
+Date: Wed, 2 Dec 2026 18:43:32 +0000
+Subject: [PATCH] Declare Python 3.12+ requirement in package metadata
+
+Drop stale Python 3.9/3.11 classifiers, advertise 3.12-3.14 and set
+python_requires='>=3.12' so pip fails early on unsupported interpreters.
+Update development docs to reference Python 3.14, matching Dockerfile/CI.
+---
+ docs/source/set_dev_env.rst | 2 +-
+ setup.py                    | 6 ++++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/docs/source/set_dev_env.rst b/docs/source/set_dev_env.rst
+index c1bb3a6a4..994e19e01 100644
+--- a/docs/source/set_dev_env.rst
++++ b/docs/source/set_dev_env.rst
+@@ -20,7 +20,7 @@ All further instructions assume that you have Python 3 enabled.
+ 
+ .. note::
+ 
+-    At the moment Kiwi TCMS is developed and tested with Python 3.9.
++    At the moment Kiwi TCMS is developed and tested with Python 3.14.
+     You can always consult ``Dockerfile`` to find out the exact version which we use!
+ 
+ 
+diff --git a/setup.py b/setup.py
+index ac1f49f9b..3a545a4d1 100644
+--- a/setup.py
++++ b/setup.py
+@@ -43,6 +43,7 @@ setup(
+     description="Test Case Management System",
+     long_description=get_long_description(),
+     long_description_content_type="text/x-rst",
++    python_requires=">=3.12",
+     maintainer="Kiwi TCMS",
+     maintainer_email="info@kiwitcms.org",
+     url="https://github.com/kiwitcms/kiwitcms/",
+@@ -62,8 +63,9 @@ setup(
+     classifiers=[
+         "Intended Audience :: Developers",
+         "Programming Language :: Python :: 3",
+-        "Programming Language :: Python :: 3.9",
+-        "Programming Language :: Python :: 3.11",
++        "Programming Language :: Python :: 3.12",
++        "Programming Language :: Python :: 3.13",
++        "Programming Language :: Python :: 3.14",
+         "Topic :: Software Development :: Quality Assurance",
+         "Topic :: Software Development :: Testing",
+     ],
+-- 
+2.43.0
+
