@@ -222,7 +222,7 @@ class Edit(UpdateView):
 
 @method_decorator(permission_required("django_comments.add_comment"), name="dispatch")
 class AddComment(View):
-    http_methods = ["post"]
+    http_method_names = ["post"]
 
     def post(self, request):  # pylint: disable=no-self-use
         form = BugCommentForm(request.POST)

@@ -262,6 +262,11 @@ class TestAddComment(LoggedInTestCase):
         self.assertEqual(comments.count(), old_comment_count + 1)
         self.assertEqual(comments.last().comment, _("*bug reopened*"))
 
+    def test_get_not_allowed(self):
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 405)
+
 
 class TestSearch(LoggedInTestCase):
     @classmethod
