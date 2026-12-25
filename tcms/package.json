@@ -20,7 +20,7 @@
   "devDependencies": {
     "eslint": "10.17.0",
     "neostandard": "0.14.2",
-    "webpack": "5.114.1",
+    "webpack": "5.114.2",
     "webpack-cli": "7.3.3"
   }
 }
