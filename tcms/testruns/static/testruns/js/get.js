@@ -487,6 +487,13 @@ function bindEvents (selector) {
 function getExpandArea (testExecution) {
     const container = $(`.test-execution-${testExecution.id}`)
 
+    // rendered only when a row is expanded b/c doing it for every execution
+    // makes the page unusable when there are thousands of them
+    const details = container.find('.list-group-item-container > .row')
+    if (!details.children().length) {
+        details.append(renderTestExecutionDetails(testExecution))
+    }
+
     container.find('.test-execution-information .run-date').html(testExecution.stop_date || '-')
     container.find('.test-execution-information .build').html(testExecution.build__name)
     container.find('.test-execution-information .text-version').html(testExecution.case_text_version)
@@ -799,6 +806,12 @@ function renderTestExecutionRow (testExecution) {
     // remove from expanded list b/c data may have changed
     expandedExecutionIds.splice(expandedExecutionIds.indexOf(testExecution.id), 1)
 
+    return template
+}
+
+function renderTestExecutionDetails (testExecution) {
+    const template = $($('#test-execution-details')[0].content.cloneNode(true))
+
     // WARNING: only comments related stuff below
     if (!permissions.addComment) {
         template.find('.comment-form').hide()
@@ -945,9 +958,12 @@ function addLinkToExecutions (testExecutionIDs) {
                     if (link.is_defect) {
                         showLastBugForTe(testExecutionRow, link.url)
                     }
+                    // when the row isn't expanded yet links will be loaded later
                     const ul = testExecutionRow.find('.test-execution-hyperlinks')
-                    ul.append(renderLink(link))
-                    bindDeleteLinkButton()
+                    if (ul.length) {
+                        ul.append(renderLink(link))
+                        bindDeleteLinkButton()
+                    }
                 })
             })
         })
