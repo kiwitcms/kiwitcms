@@ -412,110 +412,111 @@
                                     </div>
                                 </div>
                                 <div class="list-group-item-container container-fluid hidden">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="test-execution-text-container markdown-text">
-                                                <p class="test-execution-text"></p>
-                                                <p class="test-execution-notes">
-                                                    <strong>{% trans 'Notes' %}:</strong>
-                                                </p>
-                                                <div class="test-execution-information">
-                                                    <span>
-                                                        <strong>
-                                                            {% trans 'Finished at' %}:
-                                                        </strong>
-                                                        <span class="run-date"></span>
+                                    <div class="row"></div>
+                                </div>
+                            </div>
+                        </template>
+                        <template id="test-execution-details">
+                            <div class="col-md-6">
+                                <div class="test-execution-text-container markdown-text">
+                                    <p class="test-execution-text"></p>
+                                    <p class="test-execution-notes">
+                                        <strong>{% trans 'Notes' %}:</strong>
+                                    </p>
+                                    <div class="test-execution-information">
+                                        <span>
+                                            <strong>
+                                                {% trans 'Finished at' %}:
+                                            </strong>
+                                            <span class="run-date"></span>
 
-                                                        &nbsp;
-                                                        &nbsp;
-                                                    </span>
-                                                    <span>
-                                                        <strong>
-                                                            {% trans 'Build' %}:
-                                                        </strong>
-                                                        <span class="build"></span>
+                                            &nbsp;
+                                            &nbsp;
+                                        </span>
+                                        <span>
+                                            <strong>
+                                                {% trans 'Build' %}:
+                                            </strong>
+                                            <span class="build"></span>
 
-                                                        &nbsp;
-                                                        &nbsp;
-                                                    </span>
-                                                    <span>
-                                                        <strong>
-                                                            {% trans 'Text version' %}:
-                                                        </strong>
-                                                        <span class="text-version"></span>
+                                            &nbsp;
+                                            &nbsp;
+                                        </span>
+                                        <span>
+                                            <strong>
+                                                {% trans 'Text version' %}:
+                                            </strong>
+                                            <span class="text-version"></span>
 
-                                                        &nbsp;
-                                                        &nbsp;
-                                                    </span>
-                                                </div>
-                                                <strong>{% trans "Bugs and hyperlinks" %}: </strong>
-                                                <div>
-                                                    <ul class="test-execution-hyperlinks"></ul>
-                                                    <template id="link-entry">
-                                                        <li data-link-id="">
-                                                            <span class="link-icon"></span>
-                                                            <a class="link-url"></a>
-                                                            <a href="#"
-                                                                class="bug-tooltip"
-                                                                style="visibility: hidden;"
-                                                                data-toggle="popover" data-html="true"
-                                                                data-content="undefined"
-                                                                data-trigger="focus"
-                                                                data-placement="right">
-                                                                <span class="fa fa-info-circle hidden-print"></span>
-                                                            </a>
-                                                            {% if perms.linkreference.delete_linkreference %}
-                                                            <a href="#" data-link-id=""
-                                                                class="js-remove-linkreference hidden-print kiwi-float-right"
-                                                                title="{% trans 'Delete' %}">
-                                                                <span class="pficon-error-circle-o hidden-print"></span>
-                                                            </a>
-                                                            {% endif %}
-                                                        </li>
-                                                    </template>
-                                                </div>
-                                                {% if perms.testruns.view_historicaltestexecution %}
-                                                <strong>{% trans "History" %}: </strong>
-                                                <div class="history-container">
-                                                    <template id="history-entry">
-                                                        <div>
-                                                            <span class="history-date"></span> <span class="history-user"></span>
-                                                        </div>
-                                                        <span class="history-change-reason"></span>
-                                                    </template>
-                                                </div>
+                                            &nbsp;
+                                            &nbsp;
+                                        </span>
+                                    </div>
+                                    <strong>{% trans "Bugs and hyperlinks" %}: </strong>
+                                    <div>
+                                        <ul class="test-execution-hyperlinks"></ul>
+                                        <template id="link-entry">
+                                            <li data-link-id="">
+                                                <span class="link-icon"></span>
+                                                <a class="link-url"></a>
+                                                <a href="#"
+                                                    class="bug-tooltip"
+                                                    style="visibility: hidden;"
+                                                    data-toggle="popover" data-html="true"
+                                                    data-content="undefined"
+                                                    data-trigger="focus"
+                                                    data-placement="right">
+                                                    <span class="fa fa-info-circle hidden-print"></span>
+                                                </a>
+                                                {% if perms.linkreference.delete_linkreference %}
+                                                <a href="#" data-link-id=""
+                                                    class="js-remove-linkreference hidden-print kiwi-float-right"
+                                                    title="{% trans 'Delete' %}">
+                                                    <span class="pficon-error-circle-o hidden-print"></span>
+                                                </a>
                                                 {% endif %}
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
+                                            </li>
+                                        </template>
+                                    </div>
+                                    {% if perms.testruns.view_historicaltestexecution %}
+                                    <strong>{% trans "History" %}: </strong>
+                                    <div class="history-container">
+                                        <template id="history-entry">
                                             <div>
-                                                <div class="comment-form hidden-print">
-                                                    {{ comment_form.text }}
-                                                    <div class="form-group" style="padding: 15px; text-align: right; display: flex; justify-content: flex-end;">
-                                                        <span class="status-buttons">
-                                                            {% for status in execution_statuses%}
-                                                            <i class="{{ status.icon }} change-status-button kiwi-cursor-pointer" title="{{ status.name }}" style="font-size: 28px; margin-right: 10px; color:{{ status.color }}" data-status-id="{{ status.id }}"></i>
-                                                            {% endfor %}
-                                                        </span>
-                                                        <button class="btn btn-default post-comment">{% trans "Save" %}</button>
-                                                    </div>
-                                                </div>
-                                                <strong>{% trans "Comments" %}:</strong>
-                                                <div class="comments"></div>
+                                                <span class="history-date"></span> <span class="history-user"></span>
                                             </div>
-                                            <div>
-                                                <span>{% trans 'Attachments' %}:</span>
-                                                <ul class="list-group list-unstyled test-case-attachments">
-                                                    <template id="attachments-list-item">
-                                                        <li class="list-group-item'">
-                                                            <a></a>
-                                                        </li>
-                                                    </template>
-                                                    <li class="list-group-item hidden">{% trans "No attachments" %}</li>
-                                                </ul>
-                                            </div>
+                                            <span class="history-change-reason"></span>
+                                        </template>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div>
+                                    <div class="comment-form hidden-print">
+                                        {{ comment_form.text }}
+                                        <div class="form-group" style="padding: 15px; text-align: right; display: flex; justify-content: flex-end;">
+                                            <span class="status-buttons">
+                                                {% for status in execution_statuses%}
+                                                <i class="{{ status.icon }} change-status-button kiwi-cursor-pointer" title="{{ status.name }}" style="font-size: 28px; margin-right: 10px; color:{{ status.color }}" data-status-id="{{ status.id }}"></i>
+                                                {% endfor %}
+                                            </span>
+                                            <button class="btn btn-default post-comment">{% trans "Save" %}</button>
                                         </div>
                                     </div>
+                                    <strong>{% trans "Comments" %}:</strong>
+                                    <div class="comments"></div>
+                                </div>
+                                <div>
+                                    <span>{% trans 'Attachments' %}:</span>
+                                    <ul class="list-group list-unstyled test-case-attachments">
+                                        <template id="attachments-list-item">
+                                            <li class="list-group-item'">
+                                                <a></a>
+                                            </li>
+                                        </template>
+                                        <li class="list-group-item hidden">{% trans "No attachments" %}</li>
+                                    </ul>
                                 </div>
                             </div>
                         </template>
